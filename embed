@@ -1,0 +1,6 @@
+import base64,pathlib
+p=pathlib.Path('.')
+s=open('rev.js').read()
+for name in ['materials.webp','light.webp','birch.webp','458.jpg','cloth.webp']:
+ s=s.replace("'"+name+"'","'data:image/"+('webp' if name.endswith('webp') else 'jpeg')+";base64,"+base64.b64encode((p/name).read_bytes()).decode()+"'")
+open("pack.js","w").write(s)
